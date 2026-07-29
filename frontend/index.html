@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RoadMap AI - Generate the perfect learning roadmap for any topic" />
+  <title>RoadMap AI - Learning Roadmap Generator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Toast Container ─────────────────────────────── -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ─── Confirmation Modal ───────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass">
+      <h3 id="modal-title">Clear Roadmap?</h3>
+      <p>This will permanently delete your roadmap and all progress.</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm" class="btn btn-danger">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Main App Container ──────────────────────────── -->
+  <div id="app" class="app-container">
+
+    <!-- ═══ Header ═══════════════════════════════════════ -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🗺️</span>
+          <h1 class="title">RoadMap AI</h1>
+        </div>
+        <p class="subtitle">Generate the perfect learning roadmap for any topic.</p>
+      </div>
+    </header>
+
+    <!-- ═══ Input Section ════════════════════════════════ -->
+    <section class="input-section" id="input-section">
+      <div class="card glass">
+        <div class="textarea-wrapper">
+          <textarea
+            id="topic-input"
+            class="topic-input"
+            placeholder="Enter a topic or subject..."
+            rows="3"
+            maxlength="200"
+            aria-label="Learning topic"
+          ></textarea>
+          <span id="char-count" class="char-count">0/200</span>
+        </div>
+        <button id="generate-btn" class="btn btn-primary btn-generate">
+          <span class="btn-text">Generate Roadmap</span>
+          <span class="btn-spinner hidden">
+            <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4" stroke-linecap="round" />
+            </svg>
+            Generating Roadmap...
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ Roadmap View ═════════════════════════════════ -->
+    <section class="roadmap-section hidden" id="roadmap-section">
+
+      <!-- Toolbar -->
+      <div class="toolbar glass">
+        <h2 id="roadmap-title" class="roadmap-title"></h2>
+        <div class="toolbar-actions">
+          <button id="copy-btn" class="btn btn-icon" title="Copy as Markdown" aria-label="Copy roadmap as Markdown">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+          <button id="export-btn" class="btn btn-icon" title="Export JSON" aria-label="Export roadmap as JSON">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+          <button id="clear-btn" class="btn btn-icon btn-icon-danger" title="Clear Roadmap" aria-label="Clear roadmap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase Cards Container -->
+      <div id="roadmap-container" class="roadmap-container"></div>
+    </section>
+
+  </div>
+
+  <!-- ═══ Footer ════════════════════════════════════════ -->
+  <footer class="footer">
+    <p>RoadMap AI &mdash; Powered by Groq AI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Environment variables (API keys)
+backend/.env
+.env
+
+# Node dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
